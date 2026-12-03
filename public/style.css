@@ -17,6 +17,22 @@ body {
 
 main { max-width: 860px; margin: 0 auto; padding: 2rem 1.25rem 4rem; }
 
+.hero { display: flex; align-items: center; gap: 1.75rem; }
+.avatar {
+  flex-shrink: 0;
+  width: 140px;
+  height: 140px;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: 50% 30%; /* keep the face centred in the circle */
+  border: 4px solid #fff;
+  box-shadow: 0 0 0 2px var(--accent), 0 6px 18px rgba(0, 0, 0, .12);
+}
+@media (max-width: 600px) {
+  .hero { flex-direction: column; text-align: center; gap: 1rem; }
+  .avatar { width: 120px; height: 120px; }
+}
+
 .hero h1 { margin: 0; font-size: 2.4rem; }
 .hero .role { margin: .25rem 0; color: var(--accent); font-weight: 600; }
 .hero .links { color: var(--muted); }
