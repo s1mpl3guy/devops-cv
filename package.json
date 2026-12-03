@@ -1,0 +1,23 @@
+{
+  "name": "devops-cv",
+  "version": "1.0.0",
+  "description": "DevOps CV website with an AI chat assistant, deployed on Render",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "test": "node --test"
+  },
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "dependencies": {
+    "@google/genai": "^3.7.0",
+    "express": "^5.3.0",
+    "express-rate-limit": "^8.7.5"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "private": true
+}

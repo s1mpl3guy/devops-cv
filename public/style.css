@@ -1,0 +1,143 @@
+:root {
+  --text: #1f2937;
+  --muted: #6b7280;
+  --accent: #2563eb;
+  --bg-soft: #f3f4f6;
+  --border: #e5e7eb;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  line-height: 1.6;
+  color: var(--text);
+}
+
+main { max-width: 860px; margin: 0 auto; padding: 2rem 1.25rem 4rem; }
+
+.hero h1 { margin: 0; font-size: 2.4rem; }
+.hero .role { margin: .25rem 0; color: var(--accent); font-weight: 600; }
+.hero .links { color: var(--muted); }
+
+a { color: var(--accent); }
+
+section { margin-top: 2rem; }
+h2 { border-bottom: 2px solid var(--border); padding-bottom: .3rem; }
+
+.tags span {
+  display: inline-block;
+  background: #eef2ff;
+  border-radius: 6px;
+  padding: 2px 10px;
+  margin: 3px;
+  font-size: .9rem;
+}
+
+.card { border: 1px solid var(--border); border-radius: 10px; padding: .25rem 1rem; margin: .75rem 0; }
+.card h3 { margin-bottom: 0; }
+
+/* ---------- Floating chat widget ---------- */
+
+#chat-launcher {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  height: 56px;
+  padding: 0 1.4rem 0 1.1rem;
+  border-radius: 999px; /* pill shape */
+  display: flex;
+  align-items: center;
+  gap: .55rem;
+  font-weight: 600;
+  font-size: 1rem;
+  box-shadow: 0 6px 20px rgba(37, 99, 235, .4);
+  transition: transform .2s ease, box-shadow .2s ease;
+  z-index: 1001;
+}
+#chat-launcher:hover { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(37, 99, 235, .5); }
+#chat-launcher svg { width: 24px; height: 24px; fill: none; stroke: #fff; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+#chat-launcher .icon-close { display: none; }
+
+/* When open, collapse to a round close button */
+#chat-launcher[aria-expanded="true"] { width: 56px; padding: 0; justify-content: center; }
+#chat-launcher[aria-expanded="true"] .icon-open,
+#chat-launcher[aria-expanded="true"] .launcher-label { display: none; }
+#chat-launcher[aria-expanded="true"] .icon-close { display: block; }
+
+#chat-panel {
+  position: fixed;
+  right: 24px;
+  bottom: 96px;
+  width: 370px;
+  height: 520px;
+  max-height: calc(100vh - 120px);
+  display: flex;
+  flex-direction: column;
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, .18);
+  overflow: hidden;
+  z-index: 1000;
+  animation: chat-pop .2s ease-out;
+}
+#chat-panel[hidden] { display: none; }
+
+@keyframes chat-pop {
+  from { opacity: 0; transform: translateY(16px) scale(.97); }
+  to { opacity: 1; transform: none; }
+}
+
+.chat-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: .85rem 1rem;
+  background: var(--accent);
+  color: #fff;
+}
+.chat-header h2 { margin: 0; padding: 0; border: 0; font-size: 1.05rem; }
+.chat-header p { margin: 0; font-size: .8rem; opacity: .85; }
+#chat-close { background: transparent; padding: .25rem .5rem; font-size: 1.1rem; }
+
+#log {
+  flex: 1;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  padding: .75rem 1rem;
+}
+
+#chat-form { padding: .75rem; border-top: 1px solid var(--border); }
+
+/* Full-screen chat on phones */
+@media (max-width: 480px) {
+  #chat-panel { right: 0; bottom: 0; width: 100%; height: 100%; max-height: none; border-radius: 0; }
+  #chat-launcher { right: 16px; bottom: 16px; }
+  #chat-launcher[aria-expanded="true"] { display: none; }
+}
+
+.msg {
+  padding: .5rem .8rem;
+  border-radius: 12px;
+  margin: .3rem 0;
+  max-width: 85%;
+  white-space: pre-wrap;
+}
+.msg.user { background: var(--accent); color: #fff; align-self: flex-end; }
+.msg.assistant { background: var(--bg-soft); align-self: flex-start; }
+.msg.error { background: #fef2f2; color: #991b1b; }
+
+form { display: flex; gap: .5rem; }
+input { flex: 1; padding: .65rem .8rem; border-radius: 8px; border: 1px solid #d1d5db; font: inherit; }
+button {
+  padding: .65rem 1.1rem;
+  border: 0;
+  border-radius: 8px;
+  background: var(--accent);
+  color: #fff;
+  font: inherit;
+  cursor: pointer;
+}
+button:disabled { opacity: .6; cursor: wait; }

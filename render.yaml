@@ -1,0 +1,18 @@
+# Render Blueprint: infrastructure as code for this site.
+# In Render: New -> Blueprint -> pick this repo.
+services:
+  - type: web
+    name: devops-cv
+    runtime: node
+    plan: free
+    buildCommand: npm ci
+    startCommand: npm start
+    healthCheckPath: /healthz
+    autoDeployTrigger: checksPass # only deploy commits whose GitHub Actions checks passed
+    envVars:
+      - key: NODE_VERSION
+        value: "24"
+      - key: GEMINI_API_KEY
+        sync: false # Render asks for the value on first deploy; never stored in git
+      - key: GEMINI_MODEL
+        value: gemini-3.5-flash-lite
