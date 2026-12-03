@@ -16,10 +16,23 @@ CI/CD pipeline. Asset is open to internships, junior roles, and part-time positi
 ## Location and availability
 - Based in Istanbul, Turkiye
 - Open to: internships, junior roles, part-time roles
+- Remote work: open to remote work during the summer
 - Expected graduation: 2028
+- Relocation and exact start dates: not specified; suggest contacting Asset directly
+
+## Roles of interest
+- DevOps and cloud
+- Data analysis
+- Marketing
+
+## Strengths and soft skills
+- A strong team player who puts communication and team effort first
+- Speaks four languages (English, Turkish, Russian, Kazakh), which helps Asset communicate
+  well with people from different countries and backgrounds and work in international teams
+- Builds projects independently from idea to launch, as the sole founder of Concert Visualizer
 
 ## Technical skills
-- Programming languages: JavaScript, TypeScript, Python
+- Programming languages: Python (strongest), JavaScript, TypeScript
 - Backend: Node.js, Express, Deno, Hono, REST APIs
 - Databases: SQLite with Drizzle ORM
 - Security: JWT authentication, bcrypt password hashing, rate limiting, input validation (Zod)
@@ -36,13 +49,15 @@ English, Turkish, Russian, Kazakh
 
 ## Projects
 
-### Concert Visualizer (Founder and Developer) - in development
-Software that lets users create custom visualizers for their music, giving the
-audience a visual experience during live performances. Key features:
+### Concert Visualizer (Sole Founder and Developer) - in development
+Asset is the sole founder and developer of Concert Visualizer. Its goal is to help
+musicians create a dynamic visual experience for their audience in the easiest way
+possible: users build custom visualizers for their music, and the visuals run during
+live performances. Key features:
 - Automatic synchronization of visuals to the music
 - Song detection, so visuals transition smoothly between songs
 - Runs without a live visuals operator
-Asset founded the project and is its developer.
+The tech stack has not been shared publicly yet; suggest contacting Asset for details.
 
 ### DevOps CV site (this website)
 A personal CV website with an AI chat assistant, built and deployed by Asset:

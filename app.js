@@ -1,10 +1,13 @@
 import express from "express";
 import rateLimit from "express-rate-limit";
-import { GoogleGenAI, ThinkingLevel } from "@google/genai";
+import { ApiError, GoogleGenAI, ThinkingLevel } from "@google/genai";
 import fs from "node:fs";
 import { fileURLToPath } from "node:url";
 
 const MODEL = process.env.GEMINI_MODEL || "gemini-3.5-flash-lite";
+// Used when the main model is overloaded (free-tier models sometimes return 503).
+const FALLBACK_MODEL = process.env.GEMINI_FALLBACK_MODEL || "gemini-3.1-flash-lite";
+const RETRYABLE_STATUS = new Set([429, 500, 502, 503, 504]);
 const MAX_TURNS = 12; // how much chat history is sent to the model
 const MAX_MESSAGE_CHARS = 2000;
 
@@ -31,6 +34,38 @@ function getClient() {
   if (!process.env.GEMINI_API_KEY) return null;
   ai ??= new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY });
   return ai;
+}
+
+const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+
+/** Overload, rate-limit, server and network errors are worth retrying; bad requests are not. */
+function isRetryable(err) {
+  return !(err instanceof ApiError) || RETRYABLE_STATUS.has(err.status);
+}
+
+/**
+ * Start a streaming reply, retrying temporary failures before anything is sent
+ * to the browser: main model, main model again, then the fallback model.
+ * Returns the first chunk plus the iterator for the rest.
+ */
+async function startStream(client, request) {
+  const attempts = [MODEL, MODEL, FALLBACK_MODEL];
+  let lastError;
+  for (const [i, model] of attempts.entries()) {
+    try {
+      const stream = await client.models.generateContentStream({ ...request, model });
+      const iterator = stream[Symbol.asyncIterator]();
+      const first = await iterator.next(); // errors often surface here, before the first token
+      if (i > 0) console.warn(`Gemini succeeded on attempt ${i + 1} (${model})`);
+      return { first, iterator };
+    } catch (err) {
+      lastError = err;
+      if (!isRetryable(err)) throw err;
+      console.warn(`Gemini attempt ${i + 1} (${model}) failed with ${err?.status ?? "network error"}, retrying`);
+      if (i < attempts.length - 1) await sleep(800 * (i + 1));
+    }
+  }
+  throw lastError;
 }
 
 /** Keep only well-formed user/assistant turns, starting with a user turn. */
@@ -71,8 +106,7 @@ app.post("/api/chat", async (req, res) => {
 
   res.setHeader("Content-Type", "text/plain; charset=utf-8");
   try {
-    const stream = await client.models.generateContentStream({
-      model: MODEL,
+    const { first, iterator } = await startStream(client, {
       // Gemini calls the assistant role "model"
       contents: messages.map((m) => ({
         role: m.role === "assistant" ? "model" : "user",
@@ -85,8 +119,8 @@ app.post("/api/chat", async (req, res) => {
       },
     });
 
-    for await (const chunk of stream) {
-      if (chunk.text) res.write(chunk.text);
+    for (let step = first; !step.done; step = await iterator.next()) {
+      if (step.value.text) res.write(step.value.text);
     }
     res.end();
   } catch (err) {
