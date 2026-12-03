@@ -3,51 +3,86 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>[Your Name] | DevOps Engineer</title>
-  <meta name="description" content="CV of [Your Name], DevOps Engineer. Ask the AI assistant about my experience." />
+  <title>Asset Gaineshev | MIS Student · DevOps &amp; Cloud</title>
+  <meta name="description" content="CV of Asset Gaineshev, MIS student at Bogazici University focused on DevOps & Cloud. Ask the AI assistant anything." />
   <link rel="stylesheet" href="/style.css" />
 </head>
 <body>
   <main>
     <header class="hero">
-      <h1>[Your Name]</h1>
-      <p class="role">DevOps Engineer · CI/CD · Containers · Cloud</p>
+      <h1>Asset Gaineshev</h1>
+      <p class="role">MIS Student at Bogazici University · DevOps &amp; Cloud</p>
+      <p class="meta">📍 Istanbul, Türkiye · Open to internships, junior &amp; part-time roles</p>
       <p class="links">
-        <a href="#">LinkedIn</a> · <a href="#">GitHub</a> · <a href="#">Email</a>
+        <a href="https://www.linkedin.com/in/asset-gaineshev-05756338b/" target="_blank" rel="noopener">LinkedIn</a> ·
+        <a href="https://github.com/s1mpl3guy" target="_blank" rel="noopener">GitHub</a> ·
+        <a href="mailto:aset.kuzhekov@gmail.com">Email</a>
       </p>
     </header>
 
     <section>
       <h2>About</h2>
-      <p>[Short summary about you. You'll fill this in later.]</p>
+      <p>
+        I'm a second-year Management Information Systems student at Bogazici University,
+        focused on DevOps and cloud. I like building things end to end: I'm currently
+        developing <strong>Concert Visualizer</strong>, an audio visualization app for live
+        concerts, and this site runs on a CI/CD pipeline I set up myself.
+        Have a question? Click <strong>Ask me anything</strong> in the corner.
+      </p>
     </section>
 
     <section>
       <h2>Skills</h2>
+      <h3 class="skill-group">Languages</h3>
       <div class="tags">
-        <span>Docker</span><span>GitHub Actions</span><span>Render</span>
-        <span>Node.js</span><span>TypeScript</span><span>Linux</span>
+        <span>JavaScript</span><span>TypeScript</span><span>Python</span>
+      </div>
+      <h3 class="skill-group">DevOps &amp; Cloud</h3>
+      <div class="tags">
+        <span>AWS (hosting)</span><span>Render</span><span>GitHub Actions</span>
+        <span>CI/CD</span><span>Infrastructure as Code</span><span>Git &amp; GitHub</span>
+      </div>
+      <h3 class="skill-group">Backend &amp; AI</h3>
+      <div class="tags">
+        <span>Node.js</span><span>Express</span><span>REST APIs</span><span>Gemini API</span>
+      </div>
+      <h3 class="skill-group">Spoken languages</h3>
+      <div class="tags">
+        <span>English</span><span>Turkish</span><span>Russian</span><span>Kazakh</span>
       </div>
     </section>
 
     <section>
       <h2>Projects</h2>
       <article class="card">
-        <h3>DevOps CV site</h3>
-        <p>This site: Express on Render, deployed from GitHub via <code>render.yaml</code>,
-          CI with GitHub Actions, and an AI assistant powered by Gemini.</p>
+        <h3>Concert Visualizer <span class="badge">Founder &amp; Developer · In development</span></h3>
+        <p>
+          Software that lets users create custom visualizers for their music, giving the audience
+          a visual experience during live shows. Visuals sync to the music automatically, and song
+          detection makes transitions smooth, with no live visuals operator needed.
+        </p>
       </article>
       <article class="card">
-        <h3>[Project name]</h3>
-        <p>[Project description.]</p>
+        <h3>DevOps CV site <span class="badge">This website</span></h3>
+        <p>
+          Node.js/Express app with a streaming AI assistant (Gemini). Deployed on Render from a
+          <code>render.yaml</code> Blueprint. GitHub Actions runs tests and a health-check smoke
+          test on every push, and Render deploys only after checks pass.
+          <a href="https://github.com/s1mpl3guy/devops-cv" target="_blank" rel="noopener">View source</a>
+        </p>
       </article>
     </section>
 
     <section>
-      <h2>Experience &amp; Education</h2>
-      <p>[You'll fill this in later.]</p>
+      <h2>Education</h2>
+      <article class="card">
+        <h3>B.S. Management Information Systems</h3>
+        <p>
+          Bogazici University, Istanbul · Expected 2028<br />
+          Relevant coursework: MIS233 Web-Based Application Programming
+        </p>
+      </article>
     </section>
-
   </main>
 
   <!-- Floating chat assistant -->
@@ -71,7 +106,7 @@
       <button id="chat-close" type="button" aria-label="Close chat">✕</button>
     </header>
     <div id="log" aria-live="polite">
-      <div class="msg assistant">Hi! 👋 Ask me anything about my skills, projects, or experience.</div>
+      <div class="msg assistant">Hi! 👋 I'm Asset's CV assistant. Ask me about skills, projects, or education.</div>
     </div>
     <form id="chat-form">
       <input id="chat-input" placeholder="Type your question…" maxlength="500" autocomplete="off" required />
