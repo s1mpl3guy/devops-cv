@@ -1,4 +1,4 @@
-# Asset Gaineshev - MIS Student focused on DevOps & Cloud
+# Asset Gaineshev - MIS Student: DevOps, Data & Marketing
 
 <!--
   This file is the chatbot's ONLY knowledge about Asset.
@@ -8,7 +8,7 @@
 
 ## Summary
 Asset Gaineshev is a second-year Management Information Systems (MIS) student at
-Bogazici University in Istanbul, Turkiye, focused on DevOps and cloud. Asset builds
+Bogazici University in Istanbul, Turkiye, interested in DevOps & cloud, data analysis, and marketing. Asset builds
 real projects end to end: currently developing Concert Visualizer, an audio
 visualization app for live concerts, and running this CV site on an automated
 CI/CD pipeline. Asset is open to internships, junior roles, and part-time positions.

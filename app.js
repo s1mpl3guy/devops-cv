@@ -13,7 +13,7 @@ const MAX_MESSAGE_CHARS = 2000;
 
 const profile = fs.readFileSync(new URL("./profile.md", import.meta.url), "utf8");
 
-const SYSTEM_INSTRUCTION = `You are the assistant on a DevOps engineer's CV website.
+const SYSTEM_INSTRUCTION = `You are the assistant on a student's CV website.
 Visitors are usually recruiters or hiring managers. Answer questions about the
 candidate using ONLY the profile below. If something isn't in the profile, say you
 don't know and suggest contacting the candidate directly. Be friendly and concise
