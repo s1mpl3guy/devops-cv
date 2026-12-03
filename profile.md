@@ -20,7 +20,10 @@ CI/CD pipeline. Asset is open to internships, junior roles, and part-time positi
 
 ## Technical skills
 - Programming languages: JavaScript, TypeScript, Python
-- Backend: Node.js, Express, REST APIs
+- Backend: Node.js, Express, Deno, Hono, REST APIs
+- Databases: SQLite with Drizzle ORM
+- Security: JWT authentication, bcrypt password hashing, rate limiting, input validation (Zod)
+- Testing: automated API tests (Node test runner, Deno.test)
 - Cloud and hosting: AWS (hosting), Render
 - DevOps / CI/CD: GitHub Actions (automated tests and smoke tests on every push),
   automated deployments on Render, infrastructure as code with a Render Blueprint (render.yaml),
@@ -51,10 +54,23 @@ A personal CV website with an AI chat assistant, built and deployed by Asset:
   input validation, and safe rendering of AI output
 - Source code: https://github.com/s1mpl3guy/devops-cv
 
+### Secure Task Management API (MIS233 coursework)
+A REST API for managing to-do tasks, where every user can only see and change their own data.
+Built in TypeScript on Deno 2 with Hono, Drizzle ORM, SQLite, and Zod validation.
+- User registration and login, with passwords hashed using bcrypt
+- Stateless authentication with signed JWTs (HS256, expiring tokens) and an auth middleware
+- Per-user data isolation that prevents users from reading or editing other users' tasks
+  (protection against BOLA/IDOR, a top API security risk)
+- Bonus feature: login rate limiting that locks an account for 60 seconds after
+  5 failed attempts (HTTP 429 with a Retry-After header)
+- Input validation, request size limits, structured JSON logging, and a health-check endpoint
+- 8 automated tests, all passing, covering authentication, expired tokens,
+  cross-user isolation, and the rate limiter
+
 ## Experience
 Asset does not have formal work experience yet. Asset's hands-on experience comes from
 founding and building Concert Visualizer, building and operating this CV site's
-CI/CD pipeline, and university coursework.
+CI/CD pipeline, and university coursework such as the Secure Task Management API.
 
 ## Education
 - B.S. Management Information Systems, Bogazici University (Istanbul) - expected 2028
@@ -66,5 +82,9 @@ CI/CD pipeline, and university coursework.
 - LinkedIn: https://www.linkedin.com/in/asset-gaineshev-05756338b/
 - GitHub: https://github.com/s1mpl3guy
 
+## Fun facts (OK to share if asked)
+- Asset's favourite food is spaghetti.
+
 ## Topics the assistant should not discuss
-Asset's personal life, salary expectations, and anything not listed above.
+Asset's personal life (beyond the fun facts above), salary expectations, and anything
+not listed above.

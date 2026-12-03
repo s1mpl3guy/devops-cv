@@ -44,7 +44,13 @@
       </div>
       <h3 class="skill-group">Backend &amp; AI</h3>
       <div class="tags">
-        <span>Node.js</span><span>Express</span><span>REST APIs</span><span>Gemini API</span>
+        <span>Node.js</span><span>Express</span><span>Deno</span><span>Hono</span>
+        <span>REST APIs</span><span>SQLite &amp; Drizzle ORM</span><span>Gemini API</span>
+      </div>
+      <h3 class="skill-group">Security &amp; Testing</h3>
+      <div class="tags">
+        <span>JWT auth</span><span>bcrypt</span><span>Rate limiting</span>
+        <span>Input validation (Zod)</span><span>Automated API tests</span>
       </div>
       <h3 class="skill-group">Spoken languages</h3>
       <div class="tags">
@@ -69,6 +75,15 @@
           <code>render.yaml</code> Blueprint. GitHub Actions runs tests and a health-check smoke
           test on every push, and Render deploys only after checks pass.
           <a href="https://github.com/s1mpl3guy/devops-cv" target="_blank" rel="noopener">View source</a>
+        </p>
+      </article>
+      <article class="card">
+        <h3>Secure Task Management API <span class="badge">MIS233 coursework</span></h3>
+        <p>
+          REST API in TypeScript on Deno 2 (Hono, Drizzle ORM, SQLite, Zod) where each user can only
+          access their own tasks. Features bcrypt password hashing, expiring JWT authentication,
+          protection against cross-user data access (BOLA/IDOR), and login rate limiting
+          (locks after 5 failed attempts). Covered by 8 passing automated tests.
         </p>
       </article>
     </section>
